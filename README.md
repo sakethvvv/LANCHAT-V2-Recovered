@@ -1,58 +1,55 @@
-# LANCHAT V2 — recovered source archive
+# LANCHAT V2
 
-**Private messaging over a local Wi-Fi network.** This repository preserves source and Android resources recovered from the original LANCHAT APK, with notes explaining the app’s design and network behavior.
+**Android messaging over local Wi-Fi.** This repository contains the recovered old APK source archive, a buildable Kotlin/Jetpack Compose reconstruction project, and a debug APK you can download and install.
 
-> **Recovery status:** This is JADX decompilation output, not the original Android Studio project. It is an archival source reference and is not currently a guaranteed buildable project. The original Kotlin/Compose code, exact Gradle setup, signing keys, and other files that were not packaged in the APK cannot be reconstructed byte-for-byte.
+## Download the Android app
 
-## What LANCHAT does
+[Download LANCHAT V2 debug APK](https://github.com/sakethvvv/LANCHAT-V2-Recovered/raw/refs/heads/main/downloads/LANCHAT-V2-debug.apk)
 
-LANCHAT is designed for nearby Android devices on the same Wi-Fi network. It does not require an internet connection or a cloud account for local communication.
+This is a debug-signed, installable build of the reconstruction. Android may ask you to allow installation from the app you used to download it. Its application ID is `com.saketh.lanchat.rebuilt`, so it can install beside the old app. It is not a Play Store release or a full feature-parity clone yet: the rebuild is still in progress, voice calling is not functional, and group/file flows need further completion and two-phone validation. The original APK is kept separately at [`LANCHAT.apk`](LANCHAT.apk).
 
-- Finds nearby LANCHAT devices with Android Network Service Discovery (NSD).
-- Connects peers directly over TCP and exchanges messages with delivery acknowledgements.
-- Supports contact requests, group invitations and administration, group messages, and message deletion.
-- Offers file transfers in chunks with transfer state and SHA-256 verification support.
-- Includes voice-call signaling and audio-frame packet types.
-- Stores conversations, messages, groups, transfers, and call history in a local Room database.
-- Uses P-256 ECDH, SHA-256 key derivation, and AES-GCM for the recovered session-encryption flow.
+## Project status
 
-These are features identified in the recovered implementation. Their presence in decompiled code does not guarantee every flow works in a rebuilt app or on every Android device.
+The old APK did not contain its original Android Studio project. The `app/` folder at the repository root is JADX decompilation output: useful for studying the old implementation, but not the original Kotlin/Compose source and not itself a buildable Android project.
 
-## How it works
+The buildable Android Studio project is under [`android-project/`](android-project/). It is a Kotlin reconstruction informed by the old APK’s recovered behavior and protocol notes. It builds successfully, but it is not a byte-for-byte rebuild of the old APK and is not feature complete. Physical two-phone compatibility and every legacy feature have not been verified; see [recovery and validation limits](PHASE_F_RECOVERY_AUDIT.md) and [`android-project/DEPENDENCIES.md`](android-project/DEPENDENCIES.md).
 
-1. **Discovery:** Each device advertises a `_lanchat._tcp.` service and browses for other LANCHAT devices on the local network.
-2. **Connection:** A discovered peer’s service record provides its device ID, display name, public key, and TCP port. Devices establish a direct TCP connection and exchange a handshake.
-3. **Protected packets:** The recovered code derives a session key from the peers’ P-256 key material. After the handshake, packets use AES-GCM. The protocol uses a length-prefixed JSON frame and numeric packet types.
-4. **Local storage:** Room stores chats and related state on each phone. Messages, group operations, and file transfers are sent device-to-device; there is no central message server in the recovered design.
+## How LANCHAT works
 
-**Security note:** The recovered handshake’s identity verification is not established by the available code. Encryption is present, but this archive does not claim authenticated end-to-end identity or a security audit. See [network protocol notes](PHASE_C_NETWORK_PROTOCOL.md).
+The recovered design is local-first and does not use a cloud message server:
 
-## Repository contents
+1. Android Network Service Discovery advertises and finds LANCHAT devices on the same Wi-Fi network.
+2. Devices open direct TCP connections and exchange a handshake.
+3. The packet protocol sends length-prefixed JSON messages. The recovered code uses P-256 ECDH, SHA-256 key derivation, and AES-GCM for session packets.
+4. Each phone keeps its conversations and related state in a local Room database.
 
-| Path | Contents |
+The old APK’s packet catalogue includes contacts, groups, file transfers and voice packets. Their existence in recovered bytecode does not prove that the reconstruction fully implements or interoperates with all of them. The handshake’s identity verification is also not established by the recovered code, so this project does not claim an audited, authenticated end-to-end security design.
+
+## Build from source
+
+Requirements: JDK 17 and Android SDK Platform 34. Open `android-project/` in Android Studio, or run from that directory:
+
+```powershell
+./gradlew.bat assembleDebug
+```
+
+The APK will be at `android-project/app/build/outputs/apk/debug/app-debug.apk`. The checked-in APK is the build output from this project. Unit tests are in `android-project/app/src/test/`; run them with `./gradlew.bat testDebugUnitTest`.
+
+## Repository layout
+
+| Path | Purpose |
 | --- | --- |
-| `app/src/main/java/com/saketh/lanchat/` | Decompiled application classes and resources references |
-| `app/src/main/res/` | Decoded Android resources |
-| `app/src/main/AndroidManifest.xml` | Decoded manifest |
-| `LANCHAT.apk` | The supplied original APK used for recovery |
-| `FEATURES.md` | Recovered feature inventory and limits |
-| `ARCHITECTURE.md` | App layers and component relationships |
-| `PHASE_C_NETWORK_PROTOCOL.md` | Reconstructed discovery, framing, packets, and handshake |
-| `PHASE_C_DATABASE_MAPPING.md` | Recovered Room schema and migration notes |
-| `PHASE_F_RECOVERY_AUDIT.md` | Reconnect investigation and verification limits |
-
-## Build and run
-
-This archive does not include a verified Gradle project configuration. Decompiled Kotlin/Compose bytecode is rendered as Java-style source by JADX, and some methods may be incomplete or fail to compile. For that reason, there is no reliable Android Studio build command for this folder yet.
-
-To continue development, create a clean Android project and port the recovered behavior into Kotlin, using the protocol and database notes as references. Validate compatibility against the original APK on two devices before relying on packet-level behavior. No signing keys or private credentials are included.
-
-## Recovery details
-
-- Source APK SHA-256: `46B57CE15E0F71531BE142B191889ABB0EBA16E89E56AC35A8384BA3ABE1EFEA`
-- Decompiled with JADX; see the audit notes for known decompilation limitations.
-- The original APK is included here for traceability and local comparison.
-- This repository does not contain the original authoring project or private signing material.
+| `android-project/` | Buildable Kotlin Android reconstruction and Gradle wrapper |
+| `downloads/LANCHAT-V2-debug.apk` | Installable debug build |
+| `app/src/main/java/` | Decompiled old APK source archive |
+| `app/src/main/res/` | Decoded old APK resources |
+| `LANCHAT.apk` | Original APK supplied for recovery |
+| `FEATURES.md` | Recovered old-app feature inventory and evidence limits |
+| `ARCHITECTURE.md` | Recovered old-app architecture notes |
+| `PHASE_C_NETWORK_PROTOCOL.md` | Reconstructed LAN protocol notes |
+| `PHASE_C_DATABASE_MAPPING.md` | Recovered database schema and migration notes |
+| `PHASE_F_RECOVERY_AUDIT.md` | Reconnection investigation and test limits |
+| `CONTRIBUTING.md` | Guidance for documentation and reconstruction changes |
 
 ## Author
 
