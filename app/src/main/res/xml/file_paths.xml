@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<paths xmlns:android="http://schemas.android.com/apk/res/android">
+    <external-files-path
+        name="my_downloads"
+        path="LANCHAT_Received"/>
+    <external-path
+        name="public_lanchat_downloads"
+        path="Download/LANCHAT"/>
+    <files-path
+        name="internal_files"
+        path="LANCHAT_Received"/>
+    <cache-path
+        name="cache_files"
+        path="LANCHAT_Transfers"/>
+</paths>
