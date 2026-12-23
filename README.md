@@ -12,7 +12,7 @@ Install the APK on Android. If prompted, allow installs from the browser or file
 
 Open [`android-project/`](android-project/) in Android Studio. The app discovers nearby LANCHAT devices on the same Wi-Fi network, connects directly, and stores conversations on the phone. The project includes messaging, contacts, group and file transfer flows. Device-to-device behavior should be checked on the phones and network where you plan to use it.
 
-The [`app/`](app/) directory contains app classes and Android resources for reference. The supplied older package is preserved as [`LANCHAT-original.apk`](LANCHAT-original.apk).
+The [`app/`](app/) directory contains app classes and Android resources for reference. The supplied older package is preserved as [`LANCHAT.apk`](LANCHAT.apk).
 
 ## Build
 
@@ -32,7 +32,7 @@ The APK is created at `android-project/app/build/outputs/apk/debug/app-debug.apk
 | `downloads/LANCHAT.apk` | Installable Android app |
 | `app/src/main/` | App classes and Android resources |
 | `recovery-notes/` | Technical reports and reference notes |
-| `LANCHAT-original.apk` | Supplied earlier package |
+| `LANCHAT.apk` | Supplied original LANCHAT package |
 
 ## Author
 
@@ -41,4 +41,5 @@ The APK is created at `android-project/app/build/outputs/apk/debug/app-debug.apk
 ## License
 
 No open-source license is provided. All rights remain with the respective rights holders.
+
 
