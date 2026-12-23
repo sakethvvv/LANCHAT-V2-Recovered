@@ -42,11 +42,11 @@ The existing structured `Log.i`, `Log.d`, and `Log.w` calls distinguish peer ID,
 
 ## Files changed for the mitigation
 
-- `source/app/src/main/java/com/saketh/lanchat/network/PeerConnectionManager.kt`
-- `source/app/src/test/java/com/saketh/lanchat/network/PeerConnectionManagerTest.kt`
-- `recovered/PHASE_F_RECOVERY_AUDIT.md`
-- `recovered/PHASE_F_RECOVERY_TESTS.md`
-- `recovered/RECOVERY_LOG.md`
+- `android-project/app/src/main/java/com/saketh/lanchat/network/PeerConnectionManager.kt`
+- `android-project/app/src/test/java/com/saketh/lanchat/network/PeerConnectionManagerTest.kt`
+- `recovery-notes/PHASE_F_RECOVERY_AUDIT.md`
+- `recovery-notes/PHASE_F_RECOVERY_TESTS.md`
+- `recovery-notes/RECOVERY_LOG.md`
 
 ## Remaining limitations
 

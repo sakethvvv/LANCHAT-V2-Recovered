@@ -62,40 +62,41 @@ fallback is visible in the builder. The generated v6 schema is the target for
 the new database; actual migration tests should cover each supported source
 version.
 
-## New project mapping
+## Current Kotlin project mapping
 
-The current `source/app` project is a Kotlin/Compose foundation with Room 2.6.1
-and KSP configured; it contains no recovered DAO, entity, repository, or network
-implementation. Recommended mapping (not created in Phase C):
+The buildable project is under `android-project/`, using Room 2.6.1, KSP,
+Kotlin and Compose. The project currently has Room schema version 8 with seven
+entities and five DAO interfaces. The old APK's recovered database remains
+schema version 6; these are separate applications and databases.
 
-| Recovered responsibility | Planned Kotlin destination |
+| Recovered responsibility | Current project location |
 | --- | --- |
-| Room database, entities, DAO interfaces and migrations | `com.saketh.lanchat.database` with `entities/`, `dao/`, `migration/` subpackages |
-| Domain `Peer`, `Message`, `FileTransfer`, call and group models | `com.saketh.lanchat.domain.model` |
-| Preferences/DataStore | `com.saketh.lanchat.data.preferences` |
-| Repository orchestration | `com.saketh.lanchat.data.repository.LanChatRepository` (or split only where lifecycle/testing requires it) |
-| NSD discovery | `com.saketh.lanchat.network.discovery` |
-| TCP lifecycle/framing/peer connection | `com.saketh.lanchat.network.messaging` |
-| Packet wire models/codec | `com.saketh.lanchat.network.protocol` |
-| Cryptography and peer-key verification | `com.saketh.lanchat.security` |
-| SAF/file transfer | `com.saketh.lanchat.transfer` |
-| Group/contact flows | `com.saketh.lanchat.groups`, `com.saketh.lanchat.contacts` |
-| Call state, signaling/audio and call history | `com.saketh.lanchat.calls` |
-| Foreground operation and notifications | `com.saketh.lanchat.services` |
+| Room database, entities, DAOs and migrations | `android-project/app/src/main/java/com/saketh/lanchat/database/` |
+| Repository orchestration and persistence | `android-project/app/src/main/java/com/saketh/lanchat/data/repository/` |
+| NSD discovery and TCP peer sessions | `android-project/app/src/main/java/com/saketh/lanchat/network/` |
+| Packet framing, handshake, message, contact, group and file codecs | `android-project/app/src/main/java/com/saketh/lanchat/network/protocol/` |
+| Identity and legacy cryptography | `android-project/app/src/main/java/com/saketh/lanchat/security/` |
+| Direct messaging, group messaging and file transfer | `android-project/app/src/main/java/com/saketh/lanchat/messaging/` |
+| Screens, ViewModels, theme and navigation | `android-project/app/src/main/java/com/saketh/lanchat/ui/` and `viewmodel/` |
+
+The project exports Room schemas and has migration tests. Its JVM tests do not
+establish real-device Wi-Fi, group delivery, or file-transfer compatibility.
 
 ## Compatibility, data, and test cautions
 
-- The new app ID is `com.saketh.lanchat.rebuilt`; the original is
+- The Kotlin project's app ID is `com.saketh.lanchat.rebuilt`; the original is
   `com.saketh.lanchat.debug`. Android gives them separate sandboxes and
-  databases. Matching the database filename/schema does not make the rebuilt
-  app read the original app's private database. A data migration requires an
+  databases. Matching the database filename/schema does not make one app read
+  the other app's private database. A data migration requires an
   explicit user-authorized export/import path.
+- The original APK's database schema is version 6. The Kotlin project's schema
+  is version 8 and has additional fields. Do not treat its local database as a
+  drop-in replacement for the original app database.
 - Keep table names, column names, nullability, defaults, primary keys, and
   indices exact only if reproducing the original schema is desired. New fields
   require new migrations; do not edit the original APK or its recovered files.
-- Use Room schema export and migration tests in the new project before adding
-  repository behavior. Test representative old versions and verify the v6
-  schema hash/output.
+- Room schema export and migration tests are present. Two JVM migration tests
+  pass; physical database transfer between the separate apps is not provided.
 - Add transaction boundaries for operations that must atomically update a
   message, conversation preview/unread count, and transfer/group-delivery state.
   The original transaction boundaries are not fully clear from the damaged

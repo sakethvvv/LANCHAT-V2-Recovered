@@ -4,7 +4,7 @@
 
 Recovered from `ConnectionManager`, `NetworkPacket`, `PacketType`,
 `NsdDiscoveryManager`, `PeerSocketConnection`, and repository call sites. The
-format below is the strongest reconstruction supported by those files; it is
+format below is the strongest description supported by those files; it is
 not a substitute for packet captures or two-device compatibility tests.
 The receive-loop conditional was subsequently checked against the APK's DEX in
 Phase E; the DEX evidence is recorded below.
@@ -137,7 +137,7 @@ handshake, not proven authenticated end-to-end identity.
    corresponding receive-loop DEX branch: `if-nez v11, 00f4` reaches packet
    handling only when the parsed packet is non-null; the null branch returns to
    the read loop. The DEX therefore confirms the apparent JADX condition is
-   inverted. Rebuilt behavior dispatches non-null packets and skips null parse
+   inverted. The Kotlin project's receive loop dispatches non-null packets and skips null parse
    results, matching the bytecode rather than the misleading Java rendering.
 2. `PacketType.fromCode` appears to fall back to `PING` for an unknown number.
    Confirm the DEX branch before deciding whether to preserve that behavior.

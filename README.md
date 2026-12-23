@@ -1,29 +1,31 @@
 # LANCHAT V2
 
-**Android messaging over local Wi-Fi.** This repository contains the recovered old APK source archive, a buildable Kotlin/Jetpack Compose reconstruction project, and a debug APK you can download and install.
+**Android messaging over local Wi-Fi.** This repository keeps the supplied APK, recovered app code and resources, detailed APK analysis, and the Kotlin Android Studio project together.
 
-## Download the Android app
+## Download
 
-[Download LANCHAT V2 debug APK](https://github.com/sakethvvv/LANCHAT-V2-Recovered/raw/refs/heads/main/downloads/LANCHAT-V2-debug.apk)
+[Download the LANCHAT Android APK](https://github.com/sakethvvv/LANCHAT-V2-Recovered/raw/refs/heads/main/downloads/LANCHAT-V2-debug.apk)
 
-This is a debug-signed, installable build of the reconstruction. Android may ask you to allow installation from the app you used to download it. Its application ID is `com.saketh.lanchat.rebuilt`, so it can install beside the old app. It is not a Play Store release or a full feature-parity clone yet: the rebuild is still in progress, voice calling is not functional, and group/file flows need further completion and two-phone validation. The original APK is kept separately at [`LANCHAT.apk`](LANCHAT.apk).
+The package is debug-signed and installs as `com.saketh.lanchat.rebuilt`, separately from the supplied older app. Android may ask you to allow installation from your browser or file manager. This is a development package, not a Play Store release.
 
-## Project status
+The older supplied APK is also available as [`LANCHAT.apk`](LANCHAT.apk).
 
-The old APK did not contain its original Android Studio project. The `app/` folder at the repository root is JADX decompilation output: useful for studying the old implementation, but not the original Kotlin/Compose source and not itself a buildable Android project.
+## Source and project
 
-The buildable Android Studio project is under [`android-project/`](android-project/). It is a Kotlin reconstruction informed by the old APK’s recovered behavior and protocol notes. It builds successfully, but it is not a byte-for-byte rebuild of the old APK and is not feature complete. Physical two-phone compatibility and every legacy feature have not been verified; see [recovery and validation limits](PHASE_F_RECOVERY_AUDIT.md) and [`android-project/DEPENDENCIES.md`](android-project/DEPENDENCIES.md).
+The original APK contains compiled app code and resources; it does not preserve the original Android Studio project, exact Kotlin files, Gradle history, or signing key. The root [`app/`](app/) folder holds JADX output for the app-specific classes and decoded resources. Decompiled files may be incomplete and are provided as reference material.
+
+The [`android-project/`](android-project/) folder is a buildable Kotlin and Jetpack Compose Android Studio project based on the recovered APK, protocol evidence, and database information. Its source compiles and the included JVM test suite passes. It can differ from the original app and is not feature complete: voice calling is not functional, and group/file behavior still needs physical two-phone checks.
 
 ## How LANCHAT works
 
-The recovered design is local-first and does not use a cloud message server:
+The recovered app is designed for nearby devices on the same Wi-Fi network, without a cloud message server:
 
-1. Android Network Service Discovery advertises and finds LANCHAT devices on the same Wi-Fi network.
+1. Android Network Service Discovery advertises and finds LANCHAT devices on the local network.
 2. Devices open direct TCP connections and exchange a handshake.
-3. The packet protocol sends length-prefixed JSON messages. The recovered code uses P-256 ECDH, SHA-256 key derivation, and AES-GCM for session packets.
-4. Each phone keeps its conversations and related state in a local Room database.
+3. The recovered protocol sends length-prefixed JSON packets. The app code uses P-256 ECDH, SHA-256 key derivation, and AES-GCM for session packets.
+4. Each phone stores conversations and related state in a local Room database.
 
-The old APK’s packet catalogue includes contacts, groups, file transfers and voice packets. Their existence in recovered bytecode does not prove that the reconstruction fully implements or interoperates with all of them. The handshake’s identity verification is also not established by the recovered code, so this project does not claim an audited, authenticated end-to-end security design.
+Recovered packet types include contacts, groups, file transfers, and voice. A packet type in an APK does not prove every related user flow is complete or interoperable on phones. The old handshake’s identity verification is not established by the recovered code, so this repository does not claim an audited, authenticated end-to-end security design.
 
 ## Build from source
 
@@ -33,23 +35,19 @@ Requirements: JDK 17 and Android SDK Platform 34. Open `android-project/` in And
 ./gradlew.bat assembleDebug
 ```
 
-The APK will be at `android-project/app/build/outputs/apk/debug/app-debug.apk`. The checked-in APK is the build output from this project. Unit tests are in `android-project/app/src/test/`; run them with `./gradlew.bat testDebugUnitTest`.
+The output is `android-project/app/build/outputs/apk/debug/app-debug.apk`. The checked-in APK was generated from this project. Unit tests can be run with `./gradlew.bat testDebugUnitTest`.
 
 ## Repository layout
 
-| Path | Purpose |
+| Path | Contents |
 | --- | --- |
-| `android-project/` | Buildable Kotlin Android reconstruction and Gradle wrapper |
-| `downloads/LANCHAT-V2-debug.apk` | Installable debug build |
-| `app/src/main/java/` | Decompiled old APK source archive |
-| `app/src/main/res/` | Decoded old APK resources |
+| `android-project/` | Buildable Kotlin Android Studio project and Gradle wrapper |
+| `downloads/LANCHAT-V2-debug.apk` | Installable debug-signed Android package |
+| `app/src/main/java/com/saketh/lanchat/` | Recovered app-specific classes |
+| `app/src/main/res/` | Decoded Android resources |
+| `recovery-notes/` | APK analysis, protocol, database, UI, source audit, and test reports |
 | `LANCHAT.apk` | Original APK supplied for recovery |
-| `FEATURES.md` | Recovered old-app feature inventory and evidence limits |
-| `ARCHITECTURE.md` | Recovered old-app architecture notes |
-| `PHASE_C_NETWORK_PROTOCOL.md` | Reconstructed LAN protocol notes |
-| `PHASE_C_DATABASE_MAPPING.md` | Recovered database schema and migration notes |
-| `PHASE_F_RECOVERY_AUDIT.md` | Reconnection investigation and test limits |
-| `CONTRIBUTING.md` | Guidance for documentation and reconstruction changes |
+| `CONTRIBUTING.md` | Guidance for source and documentation changes |
 
 ## Author
 

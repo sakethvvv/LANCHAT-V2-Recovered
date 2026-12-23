@@ -1,14 +1,15 @@
 # LANCHAT Recovered Features
 
-## Rebuild continuation update (2026-12-23)
+## Kotlin project status (2026-12-23)
 
 - Friend requests now use recovered packet types 15 (`CONTACT_REQUEST`) and 16 (`CONTACT_DECISION`). Discovery creates an unauthorized peer record. Direct text sends are blocked until acceptance is saved; incoming text from an unaccepted peer is rejected before durable storage and ACK.
 - Contact state persists in Room v8. Migration 7→8 preserves conversation data and clears prior `ACCEPTED` defaults because they did not prove a user acceptance. Automatic reconnect remains independent of friendship state.
 - Nearby cards show pending requests and a Message action for accepted contacts. Chat exposes accept, decline, and request controls. The default local name comes from the Android model; users can set a private per-device nickname in chat.
-- Local verification: 26 unit tests passed, debug APK assembled, lint reported 47 warnings and 0 errors. No attached phone was available; Wi-Fi reconnect, cross-phone request flow, and nickname behavior remain physically unverified.
-- Networked groups, file transfer, and calls remain incomplete in the rebuild. Recovered packet families alone do not mean these features are implemented.
+- Local verification: 26 JVM unit tests pass and the debug APK builds. No attached phone was available; Wi-Fi reconnect, cross-phone request flow, and nickname behavior remain physically unverified.
+- The Kotlin project contains group creation, member management, group text/file actions, and file transfer coordination. Their end-to-end operation across physical phones is not established by the JVM tests.
+- Voice calling is not functional; the call screen is a call-history/diagnostics placeholder.
 
-## Confirmed by APK Implementation
+## Features identified in the supplied APK
 
 ### Startup and Identity
 - Onboarding screen

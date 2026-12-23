@@ -1,6 +1,6 @@
-# LANCHAT V2 Android reconstruction
+# LANCHAT V2 Android Studio project
 
-Buildable Android Studio project reconstructed in Kotlin from the old LANCHAT APK and its recovered protocol/database evidence.
+Kotlin app project based on the old LANCHAT APK and its recovered protocol and database evidence.
 
 ## Build
 
@@ -10,30 +10,31 @@ Requirements: JDK 17 and Android SDK Platform 34.
 ./gradlew.bat assembleDebug
 ```
 
-Install a local build on an attached device with Android Debug Bridge:
+Install a local build on an attached phone with Android Debug Bridge:
 
 ```powershell
 adb install -r app\build\outputs\apk\debug\app-debug.apk
 ```
 
-Run unit tests with:
+Run the JVM unit tests with:
 
 ```powershell
 ./gradlew.bat testDebugUnitTest
 ```
 
-## App identity
+## App details
 
 - Application ID: `com.saketh.lanchat.rebuilt`
 - Minimum Android version: Android 8.0 (API 26)
 - Compile and target SDK: 34
 - UI: Kotlin, Jetpack Compose, Material 3
-- Persistence: Room
+- Persistence: Room, schema version 8
+- Networking: Android NSD and direct TCP sockets
 
-The separate application ID allows installing this reconstruction beside the old app. It does not share the old app’s private data or signing identity.
+The application ID lets this package install beside the supplied older app. Its local data and signing identity are separate.
 
-## Recovery limits
+## Current validation limits
 
-This is a new Kotlin project informed by decompiled APK code and recovery notes in the parent folder. It is not the original project reconstructed byte-for-byte. Do not treat decompiled Java-style output in `../app/` as source for this project without checking it against the APK. Packet compatibility, group/file/call feature completeness, and real-device Wi-Fi behavior still need physical two-phone validation.
+Source compilation and JVM tests cover the project code paths listed in the test suite. They do not verify Android NSD, OEM Wi-Fi behavior, background lifecycle, or complete interoperability between two phones. Voice calling is not functional. Group and file code and UI are present, but require more end-to-end device testing.
 
-See the parent [README](../README.md), [recovered feature inventory](../FEATURES.md), [network protocol notes](../PHASE_C_NETWORK_PROTOCOL.md), and [reconnection audit](../PHASE_F_RECOVERY_AUDIT.md).
+The root `app/` folder contains decompiler output, not the original authoring project. See the parent [README](../README.md), [recovered feature notes](../FEATURES.md), [network protocol report](../PHASE_C_NETWORK_PROTOCOL.md), and [recovery audit](../PHASE_F_RECOVERY_AUDIT.md).
